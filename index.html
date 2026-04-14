@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio pessoal - Desenvolvedor em formação">
+    <title>Lucas Mendes | Portfólio</title>
+    
+    <!-- Tailwind CSS via CDN (para design moderno e responsivo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para ícones (LinkedIn, email, etc.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+        
+        :root {
+            --primary: #00d4ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        /* Animação fade-in personalizada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Efeito de brilho no hover dos cards */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 212 255 / 0.25);
+        }
+        
+        /* Navbar glassmorphism */
+        .navbar-glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        
+        /* Hero gradient */
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+        
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Responsividade extra */
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans">
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar-glass fixed top-0 left-0 right-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo / Nome -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-cyan-400 rounded-2xl flex items-center justify-center text-slate-950 font-bold text-2xl rotate-12">LM</div>
+                <h1 class="text-2xl font-semibold tracking-tighter">Lucas Mendes</h1>
+            </div>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-9 text-sm font-medium">
+                <a href="#home" class="hover:text-cyan-400 flex items-center gap-1">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </a>
+                <a href="#formacao" class="hover:text-cyan-400 flex items-center gap-1">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Formação</span>
+                </a>
+                <a href="#habilidades" class="hover:text-cyan-400 flex items-center gap-1">
+                    <i class="fas fa-code"></i>
+                    <span>Habilidades</span>
+                </a>
+                <a href="#contato" class="hover:text-cyan-400 flex items-center gap-1">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contato</span>
+                </a>
+            </div>
+            
+            <!-- Botão CV + Menu Mobile -->
+            <div class="flex items-center gap-4">
+                <a href="#" 
+                   onclick="alert('📄 CV baixado! (em produção você colocaria o link real do PDF)')"
+                   class="flex items-center gap-2 px-5 py-2.5 bg-white text-slate-900 rounded-2xl font-semibold text-sm hover:bg-cyan-400 hover:text-slate-900">
+                    <i class="fas fa-download"></i>
+                    <span>Baixar CV</span>
+                </a>
+                
+                <!-- Hamburger -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-cyan-400 hover:text-white">
+                    <i class="fas fa-bars" id="hamburger-icon"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-6 py-4">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#home" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-2">
+                    <i class="fas fa-home w-5"></i>
+                    Início
+                </a>
+                <a href="#formacao" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-2">
+                    <i class="fas fa-graduation-cap w-5"></i>
+                    Formação Acadêmica
+                </a>
+                <a href="#habilidades" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-2">
+                    <i class="fas fa-code w-5"></i>
+                    Habilidades
+                </a>
+                <a href="#contato" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-2">
+                    <i class="fas fa-envelope w-5"></i>
+                    Contato
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / APRESENTAÇÃO -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            
+            <!-- Texto -->
+            <div class="md:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-2 bg-slate-800 text-cyan-400 text-sm font-medium px-5 py-2 rounded-3xl border border-cyan-400/30">
+                    <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                    DISPONÍVEL PARA OPORTUNIDADES
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-semibold tracking-tighter leading-none animate-fade-in">
+                    Lucas<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-white">Mendes</span>
+                </h1>
+                
+                <div class="flex items-baseline gap-4 text-3xl md:text-4xl font-light">
+                    <span class="text-cyan-400">26</span>
+                    <span class="text-slate-400">anos</span>
+                </div>
+                
+                <p class="text-xl text-slate-400 max-w-lg">
+                    Estudante de Análise e Desenvolvimento de Sistemas apaixonado por tecnologia, 
+                    interfaces modernas e soluções eficientes.
+                </p>
+                
+                <!-- Botões de ação -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contato" 
+                       class="flex items-center justify-center gap-3 px-8 py-4 bg-cyan-400 text-slate-950 rounded-3xl font-semibold text-lg hover:shadow-2xl hover:shadow-cyan-400/50">
+                        <i class="fas fa-paper-plane"></i>
+                        Vamos conversar
+                    </a>
+                    
+                    <a href="#habilidades" 
+                       class="flex items-center justify-center gap-3 px-8 py-4 border border-slate-300 rounded-3xl font-medium text-lg hover:border-cyan-400">
+                        Ver minhas habilidades
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
+                
+                <!-- Status -->
+                <div class="flex items-center gap-8 text-sm pt-6 border-t border-slate-700">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                        São Paulo, Brasil
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-briefcase text-emerald-400"></i>
+                        Aberto a freelas e estágios
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Avatar / Foto -->
+            <div class="md:col-span-5 flex justify-center md:justify-end">
+                <div class="relative">
+                    <!-- Círculo de fundo com efeito -->
+                    <div class="absolute -inset-6 bg-gradient-to-br from-cyan-400 to-transparent rounded-[3rem] rotate-12 opacity-20 blur-3xl"></div>
+                    
+                    <!-- Foto -->
+                    <div class="relative w-80 h-80 md:w-96 md:h-96 rounded-3xl overflow-hidden border-8 border-slate-800 shadow-2xl">
+                        <img src="https://picsum.photos/id/1015/800/800" 
+                             alt="Foto de Lucas Mendes - Avatar do portfólio"
+                             class="w-full h-full object-cover hover:scale-110">
+                        <!-- Overlay sutil -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-slate-900/30"></div>
+                        
+                        <!-- Badge flutuante -->
+                        <div class="absolute bottom-6 left-6 bg-slate-900/90 text-white text-xs font-medium px-4 py-2 rounded-2xl flex items-center gap-2 backdrop-blur-md">
+                            <i class="fas fa-code text-emerald-400"></i>
+                            Desenvolvedor em formação
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center gap-2 text-xs text-slate-400">
+            <span>ROLE PARA CONHECER</span>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- FORMAÇÕES ACADÊMICAS -->
+    <section id="formacao" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex flex-col items-center text-center mb-16">
+            <span class="px-4 py-1 bg-slate-800 text-cyan-400 text-sm rounded-full mb-3">TRAJETÓRIA</span>
+            <h2 class="text-5xl font-semibold tracking-tighter">Formações Acadêmicas</h2>
+            <p class="text-slate-400 mt-4 max-w-md">Cursos e certificações que construíram minha base técnica</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-700 hover:border-cyan-400/30 animate-fade-in" style="animation-delay: 100ms">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="font-semibold text-xl">Microlins</h3>
+                        <p class="text-cyan-400 text-sm mt-1">Montagem de Computadores e Redes</p>
+                    </div>
+                    <div class="text-4xl text-amber-300">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Curso prático com foco em hardware, montagem, configuração de redes e manutenção de computadores.
+                </p>
+                <div class="mt-8 pt-8 border-t border-slate-700 text-xs flex justify-between items-center text-slate-500">
+                    <span>Certificado</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-400"></i> Concluído</span>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-700 hover:border-cyan-400/30 animate-fade-in" style="animation-delay: 300ms">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="font-semibold text-xl">SENAI</h3>
+                        <p class="text-cyan-400 text-sm mt-1">Auxiliar Administrativo</p>
+                    </div>
+                    <div class="text-4xl text-amber-300">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Formação em processos administrativos, organização de documentos, atendimento e ferramentas de escritório.
+                </p>
+                <div class="mt-8 pt-8 border-t border-slate-700 text-xs flex justify-between items-center text-slate-500">
+                    <span>Certificado</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-400"></i> Concluído</span>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card-hover bg-slate-900 rounded-3xl p-8 border border-slate-700 hover:border-cyan-400/30 animate-fade-in" style="animation-delay: 500ms">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="font-semibold text-xl">UNASP</h3>
+                        <p class="text-cyan-400 text-sm mt-1">Análise e Desenvolvimento de Sistemas</p>
+                    </div>
+                    <div class="text-4xl text-amber-300">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Graduação em andamento com ênfase em programação, bancos de dados, engenharia de software e metodologias ágeis.
+                </p>
+                <div class="mt-8 pt-8 border-t border-slate-700 text-xs flex justify-between items-center text-slate-500">
+                    <span>Em andamento</span>
+                    <span class="flex items-center gap-1 text-emerald-400"><i class="fas fa-clock"></i> 2024 - Atual</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="bg-slate-900 py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col items-center text-center mb-16">
+                <span class="px-4 py-1 bg-slate-800 text-cyan-400 text-sm rounded-full mb-3">STACK</span>
+                <h2 class="text-5xl font-semibold tracking-tighter">Minhas Habilidades</h2>
+                <p class="text-slate-400 mt-4">Tecnologias que domino e estou aprimorando</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- Habilidade 1 -->
+                <div class="bg-slate-800 rounded-3xl p-10 text-center card-hover group">
+                    <div class="mx-auto w-20 h-20 bg-orange-500/10 rounded-2xl flex items-center justify-center text-5xl mb-6 group-hover:scale-110">
+                        <i class="fab fa-java text-orange-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-2">Java</h3>
+                    <p class="text-slate-400">Orientação a objetos, Spring Boot e APIs REST</p>
+                    <div class="h-2 bg-slate-700 rounded-3xl mt-10 relative overflow-hidden">
+                        <div class="absolute left-0 top-0 h-2 w-4/5 bg-gradient-to-r from-orange-400 to-amber-400 rounded-3xl"></div>
+                    </div>
+                    <span class="text-xs text-slate-400 mt-2 block">Avançado</span>
+                </div>
+                
+                <!-- Habilidade 2 -->
+                <div class="bg-slate-800 rounded-3xl p-10 text-center card-hover group">
+                    <div class="mx-auto w-20 h-20 bg-sky-500/10 rounded-2xl flex items-center justify-center text-5xl mb-6 group-hover:scale-110">
+                        <i class="fas fa-laptop-code text-sky-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-2">Front-end</h3>
+                    <p class="text-slate-400">HTML • CSS • JavaScript • React • Tailwind</p>
+                    <div class="h-2 bg-slate-700 rounded-3xl mt-10 relative overflow-hidden">
+                        <div class="absolute left-0 top-0 h-2 w-11/12 bg-gradient-to-r from-sky-400 to-cyan-400 rounded-3xl"></div>
+                    </div>
+                    <span class="text-xs text-slate-400 mt-2 block">Avançado</span>
+                </div>
+                
+                <!-- Habilidade 3 -->
+                <div class="bg-slate-800 rounded-3xl p-10 text-center card-hover group">
+                    <div class="mx-auto w-20 h-20 bg-purple-500/10 rounded-2xl flex items-center justify-center text-5xl mb-6 group-hover:scale-110">
+                        <i class="fas fa-server text-purple-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-2">Back-end</h3>
+                    <p class="text-slate-400">Estudando Node.js, Express e integração com bancos</p>
+                    <div class="h-2 bg-slate-700 rounded-3xl mt-10 relative overflow-hidden">
+                        <div class="absolute left-0 top-0 h-2 w-2/5 bg-gradient-to-r from-purple-400 to-violet-400 rounded-3xl"></div>
+                    </div>
+                    <span class="text-xs text-slate-400 mt-2 block">Em desenvolvimento</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATOS -->
+    <section id="contato" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex flex-col items-center text-center mb-16">
+            <span class="px-4 py-1 bg-slate-800 text-cyan-400 text-sm rounded-full mb-3">CONECTE-SE</span>
+            <h2 class="text-5xl font-semibold tracking-tighter">Vamos trabalhar juntos?</h2>
+            <p class="text-slate-400 mt-4 max-w-md">Estou aberto a colaborações, estágios e conversas sobre tecnologia.</p>
+        </div>
+        
+        <div class="max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/seu-perfil-aqui" 
+               target="_blank"
+               class="group flex items-center gap-8 bg-slate-900 hover:bg-slate-800 rounded-3xl px-8 py-8 border border-slate-700 hover:border-cyan-400">
+                <div class="text-6xl text-[#0A66C2]">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-2xl font-medium">LinkedIn</p>
+                    <p class="text-slate-400">Conecte-se comigo profissionalmente</p>
+                </div>
+                <i class="fas fa-arrow-right text-3xl group-hover:translate-x-2"></i>
+            </a>
+            
+            <!-- Email -->
+            <a href="mailto:seuemail@exemplo.com"
+               class="group flex items-center gap-8 bg-slate-900 hover:bg-slate-800 rounded-3xl px-8 py-8 border border-slate-700 hover:border-cyan-400">
+                <div class="text-6xl text-emerald-400">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-2xl font-medium">Email</p>
+                    <p class="text-slate-400">seuemail@exemplo.com</p>
+                </div>
+                <i class="fas fa-arrow-right text-3xl group-hover:translate-x-2"></i>
+            </a>
+        </div>
+        
+        <!-- Dica -->
+        <p class="text-center text-slate-400 text-sm mt-12">
+            Ou me envie uma mensagem direta pelo LinkedIn ou e-mail acima 👆
+        </p>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-400 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 Lucas Mendes. Feito com ❤️ e muito código.</p>
+            <p class="flex items-center gap-6">
+                <a href="#" class="hover:text-cyan-400">Política de Privacidade</a>
